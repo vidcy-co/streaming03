@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bio Link - V1Link System</title>
+<link rel="icon" type="image/png" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="icon" type="image/png" sizes="96x96" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="apple-touch-icon" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="apple-touch-icon" sizes="120x120" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<link rel="apple-touch-icon" sizes="60x60" href="https://i.ibb.co.com/hRbhG0rd/5356143.png">
+<meta property="og:image" content="https://i.ibb.co.com/GvNj3rn8/490833086-18069278537503613-7146639883545369914-n.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://i.ibb.co.com/GvNj3rn8/490833086-18069278537503613-7146639883545369914-n.jpg" />
+<meta name="robots" content="max-image-preview:large" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="canonical" href="https://elliana9.blogspot.com/" />
+<style>
+body, html {
+height: 100%;
+margin: 0;
+padding: 0;
+font-family: 'Poppins', sans-serif;
+overflow-x: hidden;
+overscroll-behavior: none;
+}
+#bg-video {
+position: fixed;
+top: 50%;
+left: 50%;
+min-width: 100%;
+min-height: 100%;
+width: auto;
+height: auto;
+z-index: -2;
+transform: translateX(-50%) translateY(-50%);
+object-fit: cover;
+}
+.video-overlay {
+position: fixed;
+top: -10vh;
+left: 0;
+width: 100%;
+height: 120vh;
+background: rgba(0, 0, 0, 0.4);
+backdrop-filter: blur(4px);
+-webkit-backdrop-filter: blur(4px);
+z-index: -1;
+}
+.content-wrapper {
+display: flex;
+align-items: flex-start;
+justify-content: center;
+min-height: 100vh;
+padding: 8vh 15px 50px 15px;
+position: relative;
+z-index: 1;
+}
+.bio-box {
+background-color: #ffffff;
+border: 1px solid #337ab7;
+border-radius: 12px;
+width: 100%;
+max-width: 480px;
+text-align: center;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+overflow: hidden;
+}
+.bio-header {
+padding: 35px 25px 20px 25px;
+}
+.bio-avatar {
+width: 130px;
+height: 130px;
+border-radius: 50%;
+border: 3px solid #337ab7;
+padding: 4px;
+background-color: #fff;
+object-fit: cover;
+margin-bottom: 15px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.bio-title-wrapper {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+margin-bottom: 10px;
+}
+.bio-name {
+font-size: 24px;
+font-weight: 700;
+color: #222;
+margin: 0;
+}
+.status-online {
+display: inline-block;
+width: 12px;
+height: 12px;
+background-color: #25D366;
+border-radius: 50%;
+box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+animation: pulse-online 1.5s infinite;
+}
+@keyframes pulse-online {
+0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(37, 211, 102, 0); }
+100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.bio-location {
+font-size: 14px;
+color: #555;
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: #f0f4f8;
+padding: 6px 15px;
+border-radius: 30px;
+border: 1px solid #d9edf7;
+font-weight: 500;
+}
+.bio-location i {
+color: #d9534f;
+font-size: 1.1em;
+animation: bounce 2s infinite;
+}
+@keyframes bounce {
+0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+40% {transform: translateY(-4px);}
+60% {transform: translateY(-2px);}
+}
+.bio-links-container {
+padding: 0 25px 30px 25px;
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+.bio-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+padding: 14px 20px;
+font-size: 16px;
+font-weight: 600;
+border-radius: 8px;
+text-decoration: none;
+transition: all 0.3s ease;
+position: relative;
+border: 1px solid transparent;
+}
+.bio-btn i {
+position: absolute;
+left: 20px;
+font-size: 1.2em;
+}
+.btn-telegram {
+background-color: #25D366;
+color: #fff;
+animation: pulse-btn 1.5s infinite;
+}
+.btn-telegram:hover, .btn-telegram:focus {
+background-color: #1ebd5c;
+color: #fff;
+animation: none;
+transform: translateY(-2px);
+text-decoration: none;
+outline: none;
+}
+.btn-website {
+background-color: #337ab7;
+color: #fff;
+}
+.btn-website:hover, .btn-website:focus {
+background-color: #286090;
+color: #fff;
+transform: translateY(-2px);
+text-decoration: none;
+outline: none;
+}
+.btn-account {
+background-color: #343a40;
+color: #fff;
+}
+.btn-account:hover, .btn-account:focus {
+background-color: #23272b;
+color: #fff;
+transform: translateY(-2px);
+text-decoration: none;
+outline: none;
+}
+@keyframes pulse-btn {
+0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6); }
+50% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+.bio-footer {
+padding: 15px;
+background-color: #fdfdfd;
+border-top: 1px solid #eee;
+font-size: 13px;
+color: #888;
+font-weight: 500;
+}
+@media (min-width: 992px) {
+.bio-box { max-width: 500px; }
+.bio-avatar { width: 140px; height: 140px; }
+.bio-name { font-size: 26px; }
+.bio-location { font-size: 15px; padding: 8px 18px; }
+.bio-btn { padding: 15px 20px; font-size: 17px; }
+.bio-btn i { font-size: 1.3em; }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+.bio-box { max-width: 450px; }
+.bio-avatar { width: 130px; height: 130px; }
+.bio-name { font-size: 24px; }
+.bio-btn { padding: 14px 20px; font-size: 16px; }
+}
+@media (max-width: 767px) {
+.content-wrapper { padding-top: 5vh; }
+.bio-box { border-radius: 10px; border-width: 1px; }
+.bio-header { padding: 25px 20px 15px 20px; }
+.bio-avatar { width: 110px; height: 110px; margin-bottom: 12px; }
+.bio-name { font-size: 22px; }
+.bio-location { font-size: 13px; padding: 5px 12px; }
+.bio-links-container { padding: 0 20px 25px 20px; gap: 12px; }
+.bio-btn { padding: 12px 15px; font-size: 15px; border-radius: 6px; }
+.bio-btn i { left: 15px; }
+}
+@media (max-width: 360px) {
+.bio-avatar { width: 95px; height: 95px; }
+.bio-name { font-size: 20px; }
+.bio-btn { padding: 10px 15px; font-size: 14px; }
+}
+.desktop-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: #111;
+z-index: 999999;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: #fff;
+font-family: 'Poppins', sans-serif;
+text-align: center;
+padding: 20px;
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+}
+.desktop-overlay svg {
+width: 90px;
+height: 90px;
+fill: #ccc;
+margin-bottom: 25px;
+animation: float-phone 2s infinite ease-in-out;
+}
+.desktop-overlay h2 {
+font-size: 32px;
+font-weight: 700;
+margin: 0 0 12px 0;
+letter-spacing: 1px;
+}
+.desktop-overlay p {
+font-size: 16px;
+color: #bbb;
+max-width: 400px;
+line-height: 1.6;
+}
+@keyframes float-phone {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-12px); }
+}
+
+</style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+<video autoplay muted loop playsinline id="bg-video">
+<source src="https://raw.githack.com/tamse94/Filev1/main/bg.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+<div class="content-wrapper">
+<div class="bio-box">
+<div class="bio-header">
+<img src="https://i.ibb.co.com/GvNj3rn8/490833086-18069278537503613-7146639883545369914-n.jpg" alt="Profile" class="bio-avatar">
+<div class="bio-title-wrapper">
+<h1 class="bio-name">Elliana</h1>
+<span class="status-online" title="Sedang Aktif"></span>
+</div>
+<div class="bio-location" id="user-location">
+<i class="fas fa-spinner fa-spin" translate="no"></i> Mendeteksi lokasi...
+</div>
+</div>
+<div class="bio-links-container">
+<a href="https://t.me/+J2iIovJc-CdkZTk1" target="_blank" class="bio-btn btn-telegram">
+<i class="fab fa-telegram-plane" translate="no"></i> Join Telegram Group
+</a>
+<a href="https://shorturl.at/gj2i5" target="_blank" class="bio-btn btn-website">
+<i class="fas fa-globe" translate="no"></i> Official Website xxx
+</a>
+<a href="https://serchdomainsocial.com/S6MjGLC4NS" target="_blank" class="bio-btn btn-account">
+<i class="fas fa-user-plus" translate="no"></i> Create Account to Join Chat
+</a>
+</div>
+<div class="bio-footer">
+&copy; <span id="sitename-footer">V1Bio Core System</span>
+</div>
+</div>
+</div>
+<script type="text/javascript">
+document.addEventListener("DOMContentLoaded", function() {
+function blockDesktop() {
+if (window.innerWidth > 768) {
+if (!document.getElementById('mobile-only-block')) {
+const blockArea = document.createElement('div');
+blockArea.id = 'mobile-only-block';
+blockArea.className = 'desktop-overlay';
+blockArea.innerHTML = `
+<svg viewBox="0 0 24 24" translate="no">
+<path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-6 1h2v-1h-2v1z"/>
+</svg>
+<h2>Mobile Only</h2>
+<p>The system has detected that you are using a desktop device. Please access this page using a mobile device.</p>
+`;
+document.body.appendChild(blockArea);
+document.body.style.overflow = 'hidden';
+}
+} else {
+const blockArea = document.getElementById('mobile-only-block');
+if (blockArea) {
+blockArea.remove();
+document.body.style.overflow = '';
+}
+}
+}
+blockDesktop();
+window.addEventListener('resize', blockDesktop);
+fetch('https://get.geojs.io/v1/ip/geo.json')
+.then(response => response.json())
+.then(data => {
+if(data.city && data.country) {
+document.getElementById('user-location').innerHTML = '<i class="fas fa-map-marker-alt" translate="no"></i> ' + data.city + ', ' + data.country;
+} else {
+document.getElementById('user-location').innerHTML = '<i class="fas fa-map-marker-alt" translate="no"></i> Area Global';
+}
+})
+.catch(error => {
+document.getElementById('user-location').innerHTML = '<i class="fas fa-map-marker-alt" translate="no"></i> Area Global';
+});
+});
+document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+document.addEventListener("selectstart", function(e) { e.preventDefault(); });
+document.addEventListener("copy", function(e) { e.preventDefault(); });
+document.addEventListener("dragstart", function(e) {
+if (e.target.tagName === "IMG" || e.target.tagName === "A") { e.preventDefault(); }
+});
+document.addEventListener("DOMContentLoaded", function() {
+document.body.style.webkitTouchCallout = "none";
+document.body.style.webkitUserSelect = "none";
+document.body.style.userSelect = "none";
+});
+
+var hit = {ver: '1.0'};
+!function(config){let self=this;self.agent=false;self.mobile=navigator.userAgent.match(/Android|Mobile|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WebOS|Windows Phone/i)!==null;self.mobile=false;self.clicked=false;!function(d,l,h){var m='#!/back';var loc=l.pathname+l.search;for(var i=0;i<10;i++){h.pushState(null,d.title,loc+m);}
+h.replaceState(null,d.title,loc);const pop=function(e){if(l.hash==m&&self.agent===false){h.replaceState(null,d.title,loc);setTimeout(function(){window.location.href=config.link;},1);}};window.addEventListener('popstate',pop);}(document,window.location,history);!function(data){let self=this;if(typeof data!='object'){return;}
+self.data=data;self.data.r=document.referrer;self.data.u=document.location.href;let req=new XMLHttpRequest();req.onload=function(){if(req.status!=200){return;}
+try{let data=JSON.parse(req.responseText);}catch(e){}}
+const save=function(start,url){let data=JSON.parse(JSON.stringify(self.data));req.open('POST',config.hit,true);req.timeout=3000;req.setRequestHeader('Content-Type','application/json');req.send(JSON.stringify(data));};const mouse=function(event){if(self.mobile===true){}}
+const click=function(event){let node=event.target.nodeName;if(node!=='A'){return;}}
+let links=[].slice.call(document.querySelectorAll("a"));links.forEach(function(link){if(link.childElementCount==0){return;}
+link.addEventListener('mouseleave',mouse);});document.addEventListener('click',click);setTimeout(function(){save(true);},20);}(typeof hit=='object'&&hit);}({link:"https://incorporateunderstand.com/kfzdtudmfe?key=a02a0f97c924391fa381eda6d9601ed3",hit:"/hit"});
+(function(adConfig){var popMagic={version:"1.0.0-",cookie_name:"splash42",url:"",config:{},open_count:0,top:null,browser:null,configTpl:{link:"",overlay:0,frequency_period:1,frequency_count:1,trigger_method:2},init:function(config){for(var key in this.configTpl){if(!this.configTpl.hasOwnProperty(key)){continue;}
+if(typeof config[key]!=="undefined"){this.config[key]=config[key];}else{this.config[key]=this.configTpl[key];}}
+popMagic.config.frequency_count=parseInt(popMagic.config.frequency_count);this.preparePop();},getCountFromCookie:function(){var shownCookie=popMagic.getCookie(popMagic.cookie_name);var ctr=typeof shownCookie==="undefined"?0:parseInt(shownCookie);if(isNaN(ctr)){ctr=0;}
+return ctr;},shouldShow:function(){if(popMagic.open_count>=popMagic.config.frequency_count){return false;}
+var ctr=popMagic.getCountFromCookie();popMagic.open_count=ctr;return!(ctr>=popMagic.config.frequency_count);},setAsOpened:function(){var new_ctr=1;if(popMagic.open_count!==0){new_ctr=popMagic.open_count+1;}else{new_ctr=popMagic.getCountFromCookie()+1;}
+popMagic.setCookie(popMagic.cookie_name,new_ctr,popMagic.config.frequency_period);},preparePop:function(){popMagic.top=self;if(popMagic.top!==self){try{if(top.document.location.toString()){popMagic.top=top;}}catch(err){}}
+popMagic.buildUrl();popMagic.browser=popMagic.browserDetector.detectBrowser(navigator.userAgent);var popMethod=popMagic.getPopMethod(popMagic.browser);popMagic.addEvent("click",popMethod);if(popMagic.shouldShow()&&this.config.overlay>0)popMagic.createOverlay();},createOverlay:function(){var play=document.querySelector(".player-container");if(!play)return;var o=document.createElement("div");o.style.position="absolute";o.style.top="0";o.style.left="0";o.style.width="100%";o.style.height="100%";o.style.backgroundColor="rgba(0, 0, 0, 0)";o.style.cursor="pointer";o.style.zIndex="9999";o.addEventListener("click",function(event){event.stopPropagation();o.remove();popMagic.setAsOpened();window.open(popMagic.url+"/over","_blank");});var body=document.querySelector("body")
+var closeOverlay=function(event){event.stopPropagation();o.remove();body.removeEventListener("click",closeOverlay);};body.addEventListener("click",closeOverlay);play.appendChild(o);},getPopMethod:function(browserInfo){if(browserInfo.isMobile){return popMagic.methods.default;}
+if(browserInfo.name==="chrome"){return popMagic.methods.chromeTab;}
+return popMagic.methods.default;},buildUrl:function(){this.url=this.config.link;},addEventToElement:function(obj,type,fn){if(obj.addEventListener){obj.addEventListener(type,fn,false);}else if(obj.attachEvent){obj["e"+type+fn]=fn;obj[type+fn]=function(){obj["e"+type+fn](window.event);};obj.attachEvent("on"+type,obj[type+fn]);}else{obj["on"+type]=obj["e"+type+fn];}},addEvent:function(type,fn){var targetElements;if(popMagic.config.trigger_method=="1"){targetElements=document.querySelectorAll("a");for(i=0;i<targetElements.length;i++){popMagic.addEventToElement(targetElements[i],type,fn);}
+return;}
+if(popMagic.config.trigger_method=="2"){targetElements=document.querySelectorAll("a");for(var i=0;i<targetElements.length;i++){var imgs=targetElements[i].getElementsByTagName("img");if(imgs.length>0){for(var j=0;j<imgs.length;j++){if(imgs[j].src.indexOf("logo")==-1&&imgs[j].src.indexOf("data:")==-1){popMagic.addEventToElement(targetElements[i],type,fn);}}}}
+return;}
+popMagic.addEventToElement(document,type,fn);},setCookie:function(name,value,ttl_minutes){var date=new Date();date.setTime(date.getTime()+ttl_minutes*60*1000);document.cookie=name+"="+encodeURIComponent(value)+";expires="+date.toUTCString()+";path=/";},getCookie:function(name){var i,x,y,cookiesArray=document.cookie.split(";");for(i=0;i<cookiesArray.length;i++){x=cookiesArray[i].substr(0,cookiesArray[i].indexOf("="));y=cookiesArray[i].substr(cookiesArray[i].indexOf("=")+1);x=x.replace(/^\s+|\s+$/g,"");if(x===name){return decodeURIComponent(y);}}},randStr:function(length,possibleChars){var text="";var possible=possibleChars||"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";for(var i=0;i<length;i++){text+=possible.charAt(Math.floor(Math.random()*possible.length));}
+return text;},isValidUserEvent:function(event){if("isTrusted"in event&&event.isTrusted&&popMagic.browser.name!=="ie"&&popMagic.browser.name!=="safari"){return true;}else{return event.screenX!=0&&event.screenY!=0;}},isValidHref:function(href){if(typeof href==="undefined"||href==""){return false;}
+var empty_ref=/\s?javascript\s?:/i;return!empty_ref.test(href);},findLinkToOpen:function(clickedElement){var target=clickedElement;var location=false;try{var breakCtr=0;while(breakCtr<20&&!target.getAttribute("href")&&target!==document&&target.nodeName.toLowerCase()!=="html"){target=target.parentNode;breakCtr++;}
+location=target.getAttribute("href");}catch(err){}
+if(!popMagic.isValidHref(location)){location=false;}
+return location||window.location.href;},browserDetector:{browserDefinitions:[["firefox",/Firefox\/([0-9.]+)(?:\s|$)/],["opera",/Opera\/([0-9.]+)(?:\s|$)/],["opera",/OPR\/([0-9.]+)(:?\s|$)$/],["edge",/Edge\/([0-9._]+)/],["ie",/Trident\/7\.0.*rv:([0-9.]+)\).*Gecko$/],["ie",/MSIE\s([0-9.]+);.*Trident\/[4-7].0/],["ie",/MSIE\s(7\.0)/],["safari",/Version\/([0-9._]+).*Safari/],["chrome",/(?!Chrom.*OPR)Chrom(?:e|ium)\/([0-9.]+)(:?\s|$)/],["bb10",/BB10;\sTouch.*Version\/([0-9.]+)/],["android",/Android\s([0-9.]+)/],["ios",/Version\/([0-9._]+).*Mobile.*Safari.*/],["yandexbrowser",/YaBrowser\/([0-9._]+)/],["crios",/CriOS\/([0-9.]+)(:?\s|$)/],],detectBrowser:function(userAgent){var isMobile=userAgent.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WebOS|Windows Phone/i);for(var i in this.browserDefinitions){var definition=this.browserDefinitions[i];if(definition[1].test(userAgent)){var match=definition[1].exec(userAgent);var version=match&&match[1].split(/[._]/).slice(0,3);var versionTails=Array.prototype.slice.call(version,1).join("")||"0";if(version&&version.length<3){Array.prototype.push.apply(version,version.length===1?[0,0]:[0]);}
+return{name:definition[0],version:version.join("."),versionNumber:parseFloat(version[0]+"."+versionTails),isMobile:isMobile};}}
+return{name:"other",version:"1.0",versionNumber:1,isMobile:isMobile};},},methods:{default:function(triggeredEvent){if(!popMagic.shouldShow()||!popMagic.isValidUserEvent(triggeredEvent))return true;var clickedElement=triggeredEvent.target||triggeredEvent.srcElement;var href=popMagic.findLinkToOpen(clickedElement);window.open(href,"_blank");popMagic.setAsOpened();popMagic.top.document.location=popMagic.url;if(typeof triggeredEvent.preventDefault!=="undefined"){triggeredEvent.preventDefault();triggeredEvent.stopPropagation();}
+return true;},chromeTab:function(event){if(!popMagic.shouldShow()||!popMagic.isValidUserEvent(event))return true;if(typeof event.preventDefault!=="undefined"){event.preventDefault();event.stopPropagation();}else{return true;}
+var a=top.window.document.createElement("a");var target=event.target||event.srcElement;a.href=popMagic.findLinkToOpen(target);document.getElementsByTagName("body")[0].appendChild(a);var e=new MouseEvent("click",{bubbles:true,cancelable:true,view:window,screenX:0,screenY:0,clientX:0,clientY:0,ctrlKey:true,altKey:false,shiftKey:false,metaKey:true,button:0});e.preventDefault=undefined;a.dispatchEvent(e);a.parentNode.removeChild(a);window.open(popMagic.url,"_self");popMagic.setAsOpened();},},};popMagic.init(adConfig);})({link:"https://incorporateunderstand.com/kfzdtudmfe?key=a02a0f97c924391fa381eda6d9601ed3",overlay:"1"});
+function load(type, href, call) {
+var link;if (type == 'css') {link = document.createElement("link");link.href = href;link.type = "text/css";link.rel = "stylesheet";link.async = true;} else {
+link = document.createElement("script");link.type = "text/javascript";link.src = href;link.defer = true;link.async = true;}
+if (typeof call !== 'undefined') {link.onload = call;}document.getElementsByTagName("head")[0].appendChild( link );}</script>
+<script type='text/javascript'>
+//<![CDATA[
+var uri = window.location.toString();
+if (uri.indexOf("%3D","%3D") > 0) {
+var clean_uri = uri.substring(0, uri.indexOf("%3D"));
+window.history.replaceState({}, document.title, clean_uri);
+}
+var uri = window.location.toString();
+if (uri.indexOf("%3D%3D","%3D%3D") > 0) {
+var clean_uri = uri.substring(0, uri.indexOf("%3D%3D"));
+window.history.replaceState({}, document.title, clean_uri);
+}
+var uri = window.location.toString();
+if (uri.indexOf("&m=1","&m=1") > 0) {
+var clean_uri = uri.substring(0, uri.indexOf("&m=1"));
+window.history.replaceState({}, document.title, clean_uri);
+}
+var uri = window.location.toString();
+if (uri.indexOf("?m=1","?m=1") > 0) {
+var clean_uri = uri.substring(0, uri.indexOf("?m=1"));
+window.history.replaceState({}, document.title, clean_uri);
+}
+//]]>
+</script>
+</body>
+</html>
